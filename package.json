@@ -1,13 +1,29 @@
 {
-  "name": "magic-canvas-offline",
-  "version": "1.1.0",
-  "description": "基于 MediaPipe Hands 的完全离线手势绘画应用：实时手势识别、粒子绘制、捏合能量爆发，支持鼠标/触摸模式。",
-  "license": "GPL-3.0",
+  "name": "magic-canvas-studio",
+  "version": "2.0.0",
+  "description": "Magic Canvas Studio · 完全离线的手势粒子创作工作室",
+  "license": "GPL-3.0-only",
+  "type": "module",
   "private": true,
-  "scripts": {
-    "start": "npx --yes http-server . -p 8080 -c-1"
+  "engines": {
+    "node": "^22.18.0 || >=24"
   },
-  "dependencies": {
-    "@mediapipe/hands": "^0.4.1675469240"
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test \"tests/unit/*.test.js\"",
+    "test:e2e": "playwright test",
+    "cache:update": "node scripts/cache.js",
+    "screenshots": "node scripts/screenshots.js",
+    "benchmark": "node scripts/benchmark.js",
+    "lint": "eslint . --max-warnings 0 && prettier --check .",
+    "format": "prettier --write . && node scripts/cache.js"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.0",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "prettier": "3.10.3"
   }
 }

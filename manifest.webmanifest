@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "Magic Canvas Studio",
+  "short_name": "Magic Canvas",
+  "description": "完全离线的手势粒子创作工作室",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#060711",
+  "theme_color": "#0d0d19",
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    {
+      "src": "./assets/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

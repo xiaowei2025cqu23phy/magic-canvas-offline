@@ -3,6 +3,7 @@
 
 # 二进制文件（不做换行转换）
 *.wasm binary
+*.binarypb binary
 *.tflite binary
 *.data binary
 *.png binary

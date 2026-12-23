@@ -1,0 +1,11 @@
+mediapipe/
+.cache/
+package-lock.json
+LICENSE
+licenses/
+artifacts/
+playwright-report/
+test-results/
+coverage/
+docs/*.magic.json
+*.svg

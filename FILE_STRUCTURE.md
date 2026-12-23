@@ -1,251 +1,110 @@
-# 项目文件结构说明
+# 仓库导航
 
-## 📁 必需上传的文件（版本控制）
+`npm start` 在根目录提供静态应用。浏览器运行只用树中前六项。开发工具、文档和验证截图不进入离线缓存。
 
-```
+```text
 magic-canvas-offline/
-├── .gitignore                          # Git 忽略规则 ✅
-├── LICENSE                             # GPL-3.0 开源许可证 ✅
-├── README.md                           # 项目完整文档 ✅
-├── index.html                          # 主应用页面（含所有业务逻辑）✅
-├── package.json                        # 项目依赖声明 ✅
-└── mediapipe/                          # MediaPipe 运行时文件目录 ✅
-    ├── hands.js                        # MediaPipe Hands JavaScript API (44 KB)
-    ├── hands_solution_wasm_bin.js      # WASM 加载器 (270 KB)
-    ├── hands_solution_wasm_bin.wasm    # WASM 模型二进制文件 (5.6 MB)
-    ├── hands_solution_simd_wasm_bin.js # SIMD 优化版加载器 (270 KB)
-    ├── hands_solution_simd_wasm_bin.wasm # SIMD 优化版模型 (5.7 MB)
-    ├── hands_solution_packed_assets_loader.js # 资源加载器 (8 KB)
-    ├── hands_solution_packed_assets.data # 打包资源数据 (4.1 MB)
-    ├── hand_landmark_full.tflite       # 完整版关键点检测模型 (5.2 MB)
-    ├── hand_landmark_lite.tflite       # 轻量版关键点检测模型 (2.0 MB)
-    ├── hands.binarypb                  # 二进制协议配置 (0.5 KB)
-    ├── index.d.ts                      # TypeScript 类型定义 (4 KB)
-    └── package.json                    # MediaPipe 包元数据 (0.6 KB)
+├── index.html                       语义化工作台、面板和对话框
+├── manifest.webmanifest             安装名称、作用域、入口、图标
+├── sw.js                            版本化预缓存、请求匹配和旧缓存回收
+├── assets/
+│   ├── mark.svg                     原创矢量标志
+│   ├── icon-192.png                 安装与主屏幕图标
+│   ├── icon-512.png                 高清安装图标
+│   ├── maskable-512.png             自适应图标
+│   └── outfit-latin.woff2           本地拉丁可变字体
+├── src/
+│   ├── app.js                       组装画室、编辑命令和草稿状态
+│   ├── audio.js                     按需启动 Web Audio
+│   ├── files.js                     PNG 下载和可移植工程文件的读写与验证
+│   ├── offline.js                   注册 Service Worker 和离线提示
+│   ├── storage.js                   IndexedDB 和偏好设置
+│   ├── engine/
+│   │   ├── studio.js                输入事务、工作画布和临时叠层
+│   │   ├── sheet.js                 作品格式、校验和等比尺寸变换
+│   │   ├── history.js               多步撤销、重做和分支
+│   │   ├── checkpoints.js           有容量上限的重画快照
+│   │   ├── styles.js                画笔、主题、参数约束
+│   │   ├── brushes.js               沿路径采样、五种笔触和对称绘制
+│   │   ├── light.js                 带种子的随机数与发光图元
+│   │   ├── particles.js             瞬态粒子池和冲击波
+│   │   ├── sky.js                   不透明星空背景
+│   │   ├── examples.js              星蝶、行星、花火的参数化绘制
+│   │   ├── render.js                持久层重画、缩略图和离屏渲染
+│   │   └── replay.js                按笔迹顺序回放
+│   ├── input/
+│   │   ├── pointer.js               Pointer Events、多指与捕获释放
+│   │   ├── keyboard.js              键盘画布、快捷键与帮助列表
+│   │   ├── hands.js                 双手关联、平滑、捏合、收笔和骨骼
+│   │   └── camera.js                设备授权、Hands 加载与单帧推理
+│   ├── ui/
+│   │   ├── icons.js                 原创线条图标
+│   │   ├── tools.js                 画笔图形、主题、调节和响应式控件
+│   │   ├── camera-panel.js          摄像头状态、重试与切换
+│   │   ├── environment.js           暂停、专注、动效偏好、尺寸与帧率
+│   │   ├── gallery.js               具名收藏、分页、删除确认和示例
+│   │   └── player.js                回放控制和速度
+│   └── styles/
+│       ├── studio.css               视觉变量和桌面工作台
+│       ├── panels.css               对话框、回放和摄像头面板
+│       └── mobile.css               平板、手机与低高度布局
+├── mediapipe/                       原始 @mediapipe/hands 0.4.1675469240
+│   ├── hands.js
+│   ├── hands.binarypb
+│   ├── hands_solution_packed_assets.data
+│   ├── hands_solution_packed_assets_loader.js
+│   ├── hands_solution_simd_wasm_bin.js
+│   ├── hands_solution_simd_wasm_bin.wasm
+│   ├── hands_solution_wasm_bin.js
+│   ├── hands_solution_wasm_bin.wasm
+│   ├── hand_landmark_full.tflite
+│   ├── hand_landmark_lite.tflite
+│   ├── index.d.ts
+│   └── package.json
+├── scripts/
+│   ├── serve.js                     可配置的 Node 静态服务器
+│   ├── cache.js                     同步离线资源清单和版本
+│   ├── benchmark.js                 无摄像头的粒子渲染基准
+│   └── screenshots.js               通过 UI 生成文档实拍和配套工程
+├── tests/
+│   ├── unit/
+│   │   ├── engine.test.js           快照、粒子、随机数和校验
+│   │   ├── hands.test.js            手势判定和关联
+│   │   ├── offline.test.js          资源完整性、安装图标和文档链接
+│   │   ├── project.test.js          工程文件往返、尺寸与复杂度校验
+│   │   ├── server.test.js           路径、类型、端口和访问范围
+│   │   └── sheet.test.js            撤销、缩放、主题和数据格式
+│   └── e2e/
+│       ├── fixtures.js              子路径服务、网络监测和像素读取
+│       ├── media.js                 视频流与可控的 Hands 输入
+│       ├── camera.spec.js           设备、手势、失败、超时和窄屏预览
+│       ├── creation.spec.js         绘制、历史、导出、存储和跨配置续画
+│       ├── interaction.spec.js      键盘、触控、布局、回放和无障碍
+│       └── offline.spec.js          版本切换、离线冷启动、真实模型和安装资格
+├── docs/
+│   ├── ARCHITECTURE.md              蓝图、工程决策与验证计划
+│   ├── VERIFICATION.md              交付验证记录
+│   ├── star-lotus.magic.json        可继续绘制与回放的星海之莲工程
+│   └── screenshots/
+│       ├── desktop.png
+│       ├── mobile.png
+│       ├── artwork.png
+│       └── gallery.png
+├── licenses/
+│   ├── Apache-2.0.txt
+│   └── Outfit-OFL.txt
+├── LICENSE                          GPL v3 原文
+├── THIRD_PARTY_NOTICES.md           第三方来源与许可
+├── README.md                        使用、部署和开发指南
+├── FILE_STRUCTURE.md                本文件
+├── package.json                     开发命令和工具
+├── package-lock.json                npm 依赖锁
+├── eslint.config.js
+├── playwright.config.js
+├── .prettierrc.json
+├── .prettierignore
+├── .gitattributes
+└── .gitignore
 ```
 
-**总大小**：约 24 MB（主要是 MediaPipe 模型文件）
-
----
-
-## ❌ 不应上传的文件（已添加到 .gitignore）
-
-### 1. Node.js 依赖
-- `node_modules/` - npm 安装的依赖包（约 100+ MB）
-  - **原因**：可以通过 `npm install` 重新安装
-  - **处理**：已添加到 `.gitignore`
-
-- `package-lock.json` - npm 依赖锁定文件
-  - **原因**：本项目仅使用本地 `mediapipe/` 文件，不依赖 node_modules
-  - **处理**：已添加到 `.gitignore`
-
-### 2. 操作系统文件
-- `.DS_Store` (macOS)
-- `Thumbs.db` (Windows)
-- `desktop.ini` (Windows)
-  - **原因**：系统生成的临时文件，与项目无关
-  - **处理**：已添加到 `.gitignore`
-
-### 3. 编辑器配置
-- `.vscode/` - VS Code 工作区配置
-- `.idea/` - JetBrains IDE 配置
-- `*.swp`, `*.swo` - Vim 临时文件
-  - **原因**：个人开发环境配置，不应共享
-  - **处理**：已添加到 `.gitignore`
-
-### 4. 临时文件
-- `*.tmp`, `*.temp` - 临时文件
-- `.cache/` - 缓存目录
-- `logs/`, `*.log` - 日志文件
-  - **原因**：运行时生成，不需要版本控制
-  - **处理**：已添加到 `.gitignore`
-
-### 5. 环境变量与密钥（严禁提交）
-- `.env`, `.env.*` - 环境变量文件
-- `*.pem`, `*.key`, `*.p12`, `*.pfx`, `*.crt` - 证书与私钥
-- `credentials*`, `secrets*` - 凭据文件
-- `.npmrc`, `.yarnrc` - 包管理器配置（可能含 registry 令牌）
-  - **原因**：可能包含密钥、令牌等敏感信息
-  - **处理**：已添加到 `.gitignore`
-
----
-
-## 🗑️ 已删除的文件
-
-### mediapipe/README.md
-- **原内容**：MediaPipe 官方的简短说明
-- **删除原因**：
-  1. 这是第三方库的说明，不是本项目的文档
-  2. 已在主 README.md 中详细说明了 MediaPipe 的使用和版权
-  3. 避免混淆，保持项目文档的统一性
-
-### mediapipe/hands_solution_simd_wasm_bin.data
-- **原内容**：0 字节空文件
-- **删除原因**：
-  1. 官方 `@mediapipe/hands` 包中不存在此文件（下载残留）
-  2. `hands.js` 与 SIMD 加载器均不引用该文件，运行时完全不需要
-
----
-
-## 📊 文件大小分析
-
-| 类别 | 文件数量 | 总大小 | 说明 |
-|------|---------|--------|------|
-| **项目代码** | 1 | 43.6 KB | index.html（包含所有逻辑） |
-| **文档** | 2 | 32 KB | README.md + FILE_STRUCTURE.md |
-| **MediaPipe 模型** | 12 | ~23.4 MB | WASM + TFLite 模型文件 |
-| **配置文件** | 2 | 0.8 KB | package.json + .gitignore |
-| **许可证** | 1 | 34.3 KB | LICENSE（GPL-3.0 全文） |
-| **总计** | 18 | ~24 MB | 适合 Git 仓库托管 |
-
----
-
-## 🔍 MediaPipe 模型文件详解
-
-### 核心推理引擎
-1. **hands.js** (44 KB)
-   - MediaPipe Hands 的 JavaScript API
-   - 提供 `Hands` 类和 `setOptions()`, `onResults()`, `send()` 等方法
-
-2. **hands.binarypb** (0.5 KB)
-   - Protocol Buffer 二进制配置文件
-   - 定义模型的计算图结构
-
-### WebAssembly 模型（二选一）
-3. **hands_solution_wasm_bin.wasm** (5.6 MB)
-   - 标准 WebAssembly 模型
-   - 兼容性最好，所有支持 WASM 的浏览器都能运行
-
-4. **hands_solution_simd_wasm_bin.wasm** (5.7 MB)
-   - SIMD 优化版 WebAssembly 模型
-   - 性能提升 30-50%，需要浏览器支持 SIMD（Chrome 88+, Firefox 89+）
-
-**对应的加载器**：
-- `hands_solution_wasm_bin.js` / `hands_solution_simd_wasm_bin.js` (各 270 KB)
-- 负责异步加载和初始化 WASM 二进制文件
-
-### 资源打包方案
-5. **hands_solution_packed_assets.data** (4.1 MB)
-   - 打包的资源数据文件
-   - 包含模型权重、配置等
-
-6. **hands_solution_packed_assets_loader.js** (8 KB)
-   - 资源加载器
-   - 动态加载 `.data` 文件
-
-### TensorFlow Lite 模型
-7. **hand_landmark_full.tflite** (5.2 MB)
-   - 完整版手部关键点检测模型
-   - 精度更高，对应 `modelComplexity: 1` 或 `2`
-
-8. **hand_landmark_lite.tflite** (2.0 MB)
-   - 轻量版手部关键点检测模型
-   - 速度更快，对应 `modelComplexity: 0`
-
-### 类型定义
-9. **index.d.ts** (4 KB)
-   - TypeScript 类型定义文件
-   - 为使用 TypeScript 的开发者提供智能提示
-
-10. **package.json** (0.6 KB)
-    - MediaPipe 包的元数据
-    - 包含版本号、许可证信息等
-
----
-
-## ⚙️ 如何获取 MediaPipe 模型文件
-
-如果你需要更新或重新获取 MediaPipe 模型文件：
-
-### 方法一：从 npm 包提取（推荐）
-```bash
-# 1. 安装官方包
-npm install @mediapipe/hands
-
-# 2. 复制文件到 mediapipe/ 目录
-cp node_modules/@mediapipe/hands/* mediapipe/
-
-# 3. 清理不需要的文件
-rm mediapipe/README.md
-```
-
-### 方法二：从 CDN 下载
-访问以下 URL 手动下载：
-- https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js
-- https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands_solution_wasm_bin.wasm
-- ...（其他文件类似）
-
-### 方法三：使用本项目现有文件
-直接复制 `mediapipe/` 目录即可，无需重新下载。
-
----
-
-## 📝 部署建议
-
-### GitHub 仓库
-```bash
-# 初始化 Git 仓库
-git init
-
-# 添加所有文件
-git add .
-
-# 提交
-git commit -m "Initial commit: Magic Canvas Offline with GPL-3.0 license"
-
-# 推送到 GitHub
-git remote add origin https://github.com/your-username/magic-canvas-offline.git
-git push -u origin main
-```
-
-**注意**：由于包含 ~24 MB 的模型文件，首次推送可能需要几分钟。
-
-### 静态网站托管
-部署到以下平台时，只需上传根目录所有文件：
-- GitHub Pages
-- Netlify
-- Vercel
-- Cloudflare Pages
-- 任何支持静态文件的 Web 服务器
-
-**无需**：
-- ❌ 安装 Node.js
-- ❌ 运行 `npm install`
-- ❌ 构建步骤
-
----
-
-## 🔐 许可证合规检查清单
-
-在分发本项目时，请确保：
-
-- [x] 包含完整的 GPL-3.0 许可证文本（LICENSE 文件）
-- [x] 保留所有版权声明（README 中的第三方声明）
-- [x] 提供完整的源代码（包括 MediaPipe 模型文件）
-- [x] 标注对 MediaPipe 的使用和感谢
-- [x] 说明衍生作品必须继续使用 GPL-3.0
-
----
-
-## 💡 常见问题
-
-### Q1: 为什么要把这么大的模型文件放到 Git 仓库？
-**A**: 为了实现真正的"离线可用"。用户克隆仓库后无需联网下载模型，开箱即用。
-
-### Q2: 可以用 Git LFS 管理大文件吗？
-**A**: 可以，但对于 24 MB 的项目来说不是必需的。如果未来模型文件增长到 100 MB+，可以考虑 Git LFS。
-
-### Q3: node_modules 为什么不上传？
-**A**: 
-1. 体积过大（100+ MB）
-2. 可以通过 `npm install` 重新生成
-3. 本项目实际运行时不使用 node_modules，只用本地 `mediapipe/` 文件
-
-### Q4: package-lock.json 为什么不上传？
-**A**: 本项目仅在开发时使用 npm 获取模型文件，实际部署不依赖它。锁定文件对不同开发者可能不同，无需统一。
-
----
-
-<p align="center">
-  <strong>📦 本项目遵循"最小化上传"原则，只包含运行所必需的文件</strong>
-</p>
+`node_modules/`、`.cache/`、`test-results/`、各类测试报告和日志属于本地生成内容，由 Git 忽略。维护离线版本时运行 `npm run cache:update`，新增应用资源应放到 `src/` 或 `assets/`。
